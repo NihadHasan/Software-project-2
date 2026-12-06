@@ -573,7 +573,8 @@ def attendance_page():
     session_list = conn.execute("SELECT DISTINCT session FROM students ORDER BY session").fetchall()
     selected_dept = request.args.get("dept", "")
     selected_session = request.args.get("session", "")
-    selected_date = request.args.get("date", date.today().isoformat())
+    # Attendance can only be taken for today's date (no past / future dates).
+    selected_date = date.today().isoformat()
 
     students_list = []
     existing = {}
@@ -599,7 +600,8 @@ def attendance_page():
 def save_attendance():
     selected_dept = request.form.get("dept")
     selected_session = request.form.get("session")
-    selected_date = request.form.get("date")
+    # Always save against the server's current date, whatever the form sends.
+    selected_date = date.today().isoformat()
     conn = get_db()
     student_ids = conn.execute(
         "SELECT id FROM students WHERE dept=? AND session=?", (selected_dept, selected_session)
