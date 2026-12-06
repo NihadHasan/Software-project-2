@@ -18,7 +18,7 @@
             <option value="{{ b.session }}" {{ 'selected' if b.session==selected_session }}>{{ b.session }}</option>
             {% endfor %}
         </select>
-        <input type="date" name="date" value="{{ selected_date }}">
+        <input type="date" name="date" value="{{ selected_date }}" min="{{ selected_date }}" max="{{ selected_date }}" readonly style="pointer-events:none;">
         <button type="submit" class="btn btn-line">Load</button>
     </form>
 </section>
